@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💙 رسالة أخوية 💙</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#141e30,#243b55);
+  font-family: Arial;
+  color:white;
+  overflow:hidden;
+}
+
+/* كارت */
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:30px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#00c6ff;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* الرسالة */
+#msg{
+  display:none;
+  text-align:center;
+  padding:30px;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.big{
+  font-size:20px;
+  line-height:1.7;
+}
+
+/* قلوب */
+.heart{
+  position:absolute;
+  color:#00c6ff;
+  animation: float 6s linear infinite;
+  opacity:0.4;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- قلوب -->
+<script>
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💙";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- شاشة الدخول -->
+<div class="card" id="login">
+  <h2>🔐 ادخل الباسورد</h2>
+  <p>رسالة خاصة ليك يا صاحبي 💙</p>
+
+  <input type="password" id="pass" placeholder="اكتب الباسورد">
+  <button onclick="check()">دخول</button>
+</div>
+
+<!-- الرسالة -->
+<div id="msg">
+  <h1>💙 رسالة ليك يا أخويا 💙</h1>
+
+  <p class="big">
+    أنا مش بعتبرك مجرد صاحب… إنت أخويا الحقيقي 💙<br><br>
+
+    دايمًا في ضهري وواقف جنبي في كل حاجة ❤️<br><br>
+
+    مهما الدنيا تعمل، عمرنا ما نبعد عن بعض 💪<br><br>
+
+    ربنا يخليك ليا يا صاحبي ❤️
+  </p>
+
+  <!-- 🎵 الأغنية بعد الإضافة -->
+  <audio controls autoplay loop>
+    <source src="Albumaty.Com_bhaa_sltan_sahby_ya_sahby_-_mn_mslsl_wlad_alshms.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+function check(){
+  let p=document.getElementById("pass").value;
+
+  if(p==="bro123"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("msg").style.display="block";
+  } else {
+    alert("غلط 😅 جرّب تاني");
+  }
+}
+</script>
+
+</body>
+</html>
